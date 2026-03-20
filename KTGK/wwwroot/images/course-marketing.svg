@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" rx="36" fill="#7b2d26" />
+  <circle cx="210" cy="200" r="90" fill="#f4b000" />
+  <circle cx="420" cy="170" r="110" fill="#ffcad4" />
+  <circle cx="600" cy="240" r="95" fill="#f08080" />
+  <text x="90" y="405" fill="#ffffff" font-size="42" font-family="Segoe UI, sans-serif" font-weight="700">Digital Marketing</text>
+</svg>

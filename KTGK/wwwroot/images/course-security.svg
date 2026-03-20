@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" rx="36" fill="#14213d" />
+  <path d="M400 95L590 155V250C590 332 533 394 400 430C267 394 210 332 210 250V155Z" fill="#f4b000" />
+  <path d="M400 145L540 188V246C540 306 499 353 400 383C301 353 260 306 260 246V188Z" fill="#ffffff" />
+  <rect x="355" y="220" width="90" height="85" rx="16" fill="#14213d" />
+  <path d="M330 225C330 186 361 155 400 155C439 155 470 186 470 225" stroke="#14213d" stroke-width="16" fill="none" stroke-linecap="round" />
+  <text x="125" y="438" fill="#ffffff" font-size="42" font-family="Segoe UI, sans-serif" font-weight="700">Information Security</text>
+</svg>

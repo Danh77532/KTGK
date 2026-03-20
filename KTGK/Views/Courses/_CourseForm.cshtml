@@ -1,0 +1,46 @@
+@model CourseFormViewModel
+
+<input asp-for="Id" type="hidden" />
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<div class="admin-form-intro mb-4">
+    <div>
+        <p class="mb-1 fw-semibold">Thong tin hoc phan</p>
+        <p class="mb-0 text-secondary">Nhap day du ten hoc phan, giang vien, so tin chi va duong dan anh dai dien.</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control admin-input" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Credits" class="form-label"></label>
+        <input asp-for="Credits" class="form-control admin-input" />
+        <span asp-validation-for="Credits" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Lecturer" class="form-label"></label>
+        <input asp-for="Lecturer" class="form-control admin-input" />
+        <span asp-validation-for="Lecturer" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" asp-items="Model.CategoryOptions" class="form-select admin-input">
+            <option value="">Chon danh muc</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Image" class="form-label"></label>
+        <input asp-for="Image" class="form-control admin-input" placeholder="/images/course-web.svg" />
+        <span asp-validation-for="Image" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mt-4">
+    <button type="submit" class="btn admin-submit-btn">@ViewData["SubmitLabel"]</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay lai</a>
+</div>

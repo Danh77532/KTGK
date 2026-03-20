@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" rx="36" fill="#0b525b" />
+  <path d="M110 350L240 260L360 290L510 170L680 110" stroke="#f4b000" stroke-width="16" fill="none" stroke-linecap="round" />
+  <circle cx="240" cy="260" r="18" fill="#ffffff" />
+  <circle cx="360" cy="290" r="18" fill="#ffffff" />
+  <circle cx="510" cy="170" r="18" fill="#ffffff" />
+  <circle cx="680" cy="110" r="18" fill="#ffffff" />
+  <text x="95" y="410" fill="#ffffff" font-size="42" font-family="Segoe UI, sans-serif" font-weight="700">Micro Economics</text>
+</svg>

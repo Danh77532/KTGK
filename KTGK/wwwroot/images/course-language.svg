@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" rx="36" fill="#5a189a" />
+  <path d="M160 130H640V290C640 335 603 372 558 372H242C197 372 160 335 160 290Z" fill="#ffffff" />
+  <path d="M270 205H530M270 250H470M270 295H515" stroke="#5a189a" stroke-width="16" stroke-linecap="round" />
+  <text x="100" y="425" fill="#ffffff" font-size="42" font-family="Segoe UI, sans-serif" font-weight="700">Academic English</text>
+</svg>

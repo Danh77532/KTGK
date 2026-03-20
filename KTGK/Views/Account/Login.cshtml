@@ -1,0 +1,50 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <section class="auth-card">
+            <p class="info-kicker mb-1">Identity</p>
+            <h1 class="section-title mb-3">Dang nhap</h1>
+
+            <div class="alert alert-light border mb-4">
+                Tai khoan mau:
+                <strong>admin / Admin@123</strong> va
+                <strong>danh / Danh77532@@</strong>
+            </div>
+
+            <form asp-action="Login" method="post" class="row g-3">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <div class="col-12">
+                    <label asp-for="Username" class="form-label"></label>
+                    <input asp-for="Username" class="form-control form-control-lg" placeholder="Nhap username hoac email" />
+                    <span asp-validation-for="Username" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control form-control-lg" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <div class="col-12 form-check">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+                <div class="col-12 d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                </div>
+            </form>
+
+            <p class="small text-secondary mt-4 mb-0">
+                Chua co tai khoan?
+                <a asp-action="Register">Dang ky ngay</a>.
+            </p>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

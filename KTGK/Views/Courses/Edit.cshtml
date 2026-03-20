@@ -1,0 +1,21 @@
+@model CourseFormViewModel
+@{
+    ViewData["Title"] = "Edit Course";
+    ViewData["SubmitLabel"] = "Luu thay doi";
+}
+
+<section class="page-head mb-4">
+    <p class="info-kicker mb-1">ADMIN</p>
+    <h1 class="section-title mb-2">Cap nhat hoc phan</h1>
+    <p class="text-secondary mb-0">Dieu chinh thong tin hoc phan va luu thay doi ngay tren bang dieu khien quan tri.</p>
+</section>
+
+<div class="form-card admin-form-shell">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <partial name="_CourseForm" model="Model" />
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

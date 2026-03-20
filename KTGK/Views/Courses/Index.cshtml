@@ -1,0 +1,70 @@
+@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Quan ly hoc phan";
+    var courses = Model.ToList();
+    var totalCredits = courses.Sum(course => course.Credits);
+    var totalCategories = courses
+        .Where(course => course.Category is not null)
+        .Select(course => course.Category!.Name)
+        .Distinct()
+        .Count();
+}
+
+<section class="admin-hero mb-4">
+    <div class="admin-hero__content">
+        <div>
+            <p class="info-kicker mb-2">ADMIN PANEL</p>
+            <h1 class="section-title mb-2">Quan ly hoc phan</h1>
+            <p class="text-secondary mb-0">Theo doi danh muc, cap nhat hoc phan va dieu huong nhanh cho tai khoan quan tri.</p>
+        </div>
+        <div class="admin-hero__actions">
+            <a asp-action="Create" class="btn admin-cta-btn">Them hoc phan</a>
+        </div>
+    </div>
+</section>
+
+<section class="admin-stats mb-4">
+    <article class="admin-stat-card">
+        <span class="admin-stat-card__label">Tong hoc phan</span>
+        <strong class="admin-stat-card__value">@courses.Count</strong>
+        <span class="admin-stat-card__hint">Dang duoc quan ly trong he thong</span>
+    </article>
+    <article class="admin-stat-card">
+        <span class="admin-stat-card__label">Tong tin chi</span>
+        <strong class="admin-stat-card__value">@totalCredits</strong>
+        <span class="admin-stat-card__hint">Tat ca hoc phan hien co</span>
+    </article>
+    <article class="admin-stat-card">
+        <span class="admin-stat-card__label">Danh muc</span>
+        <strong class="admin-stat-card__value">@totalCategories</strong>
+        <span class="admin-stat-card__hint">Nhom hoc phan dang su dung</span>
+    </article>
+</section>
+
+<div class="admin-board">
+    <div class="admin-board__header">
+        <div>
+            <h2 class="admin-board__title mb-1">Danh sach hoc phan</h2>
+            <p class="text-secondary mb-0">Bam vao tung dong de chinh sua nhanh thong tin giang vien, tin chi va danh muc.</p>
+        </div>
+    </div>
+
+    <div class="admin-grid">
+        @foreach (var course in courses)
+        {
+            <article class="admin-course-card">
+                <div class="admin-course-card__top">
+                    <span class="admin-course-card__category">@(course.Category?.Name ?? "Chua phan loai")</span>
+                    <span class="admin-course-card__credits">@course.Credits tin chi</span>
+                </div>
+                <h3 class="admin-course-card__title">@course.Name</h3>
+                <p class="admin-course-card__meta">Giang vien: @course.Lecturer</p>
+                <p class="admin-course-card__meta text-secondary">Anh dai dien: @course.Image</p>
+                <div class="admin-course-card__actions">
+                    <a asp-action="Edit" asp-route-id="@course.Id" class="btn btn-outline-primary">Chinh sua</a>
+                    <a asp-action="Delete" asp-route-id="@course.Id" class="btn btn-outline-danger">Xoa</a>
+                </div>
+            </article>
+        }
+    </div>
+</div>

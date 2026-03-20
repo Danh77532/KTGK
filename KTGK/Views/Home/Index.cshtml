@@ -1,0 +1,126 @@
+@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Danh sach hoc phan";
+    var request = ViewContext.HttpContext.Request;
+    var returnUrl = $"{request.Path}{request.QueryString}";
+}
+
+<section class="hero-panel mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <p class="info-kicker">Course Registration Application</p>
+            
+        </div>
+        <div class="col-lg-5">
+            <div class="glass-panel">
+                <form asp-controller="Home" asp-action="Index" method="get" class="row g-3">
+                    <div class="col-12">
+                        <label for="searchTerm" class="form-label">Tim theo ten hoc phan</label>
+                        <input id="searchTerm" name="searchTerm" value="@Model.SearchTerm" class="form-control form-control-lg" placeholder="Nhap tu khoa..." />
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="submit" class="btn btn-warning w-100">Tim kiem</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light w-100">Dat lai</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+        <p class="info-kicker mb-1">Tong quan</p>
+        <h2 class="section-title mb-0">Danh sach hoc phan</h2>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        @if (Model.IsStudent)
+        {
+            <a asp-controller="Enrollments" asp-action="MyCourses" class="btn btn-outline-primary">My Courses</a>
+        }
+        @if (Model.IsAdmin)
+        {
+            <a asp-controller="Courses" asp-action="Index" class="btn btn-dark">Quan ly hoc phan</a>
+        }
+    </div>
+</section>
+
+@if (!Model.Courses.Any())
+{
+    <div class="empty-state">
+        <h3 class="h4">Khong tim thay hoc phan phu hop</h3>
+        <p class="mb-0">Thu thu gon tu khoa tim kiem hoac quay lai danh sach tat ca hoc phan.</p>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var course in Model.Courses)
+        {
+            var isEnrolled = Model.EnrolledCourseIds.Contains(course.Id);
+
+            <div class="col-md-6 col-xl-4">
+                <article class="card course-card h-100">
+                    <img src="@course.Image" alt="@course.Name" class="course-image" />
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                            <span class="badge rounded-pill text-bg-light">@course.CategoryName</span>
+                            <span class="credit-pill">@course.Credits tin chi</span>
+                        </div>
+                        <h3 class="h4 course-title">@course.Name</h3>
+                        <p class="text-secondary mb-4">Giang vien: <strong>@course.Lecturer</strong></p>
+
+                        <div class="mt-auto d-flex flex-wrap gap-2">
+                            @if (Model.IsStudent && !isEnrolled)
+                            {
+                                <form asp-controller="Enrollments" asp-action="Enroll" asp-route-courseId="@course.Id" method="post">
+                                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                    <button type="submit" class="btn btn-primary">Đăng kí</button>
+                                </form>
+                            }
+                            else if (Model.IsStudent && isEnrolled)
+                            {
+                                <form asp-controller="Enrollments" asp-action="Cancel" asp-route-courseId="@course.Id" method="post">
+                                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                    <button type="submit" class="btn btn-outline-danger">Huy dang ky</button>
+                                </form>
+                            }
+                            else if (!(User.Identity?.IsAuthenticated ?? false))
+                            {
+                                <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" class="btn btn-outline-primary">
+                                    Dang nhap de dang ky
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="pagination-bar mt-4" aria-label="Course pagination">
+        <ul class="pagination justify-content-center flex-wrap">
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : string.Empty)">
+                <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-page="@(Model.CurrentPage - 1)" asp-route-searchTerm="@Model.SearchTerm">
+                    Trang truoc
+                </a>
+            </li>
+            @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+            {
+                <li class="page-item @(pageNumber == Model.CurrentPage ? "active" : string.Empty)">
+                    <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-page="@pageNumber" asp-route-searchTerm="@Model.SearchTerm">@pageNumber</a>
+                </li>
+            }
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : string.Empty)">
+                <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-page="@(Model.CurrentPage + 1)" asp-route-searchTerm="@Model.SearchTerm">
+                    Trang sau
+                </a>
+            </li>
+        </ul>
+    </nav>
+}

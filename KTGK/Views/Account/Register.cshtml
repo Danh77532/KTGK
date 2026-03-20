@@ -1,0 +1,50 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <section class="auth-card">
+            <p class="info-kicker mb-1">Identity</p>
+            <h1 class="section-title mb-3">Dang ky tai khoan</h1>
+            <p class="text-secondary">Tai khoan moi se duoc gan role mac dinh la STUDENT.</p>
+
+            <form asp-action="Register" method="post" class="row g-3 mt-1">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <div class="col-12">
+                    <label asp-for="Username" class="form-label"></label>
+                    <input asp-for="Username" class="form-control form-control-lg" />
+                    <span asp-validation-for="Username" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control form-control-lg" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control form-control-lg" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control form-control-lg" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+                <div class="col-12 d-grid">
+                    <button type="submit" class="btn btn-warning btn-lg">Register</button>
+                </div>
+            </form>
+
+            <p class="small text-secondary mt-4 mb-0">
+                Da co tai khoan?
+                <a asp-action="Login">Dang nhap tai day</a>.
+            </p>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

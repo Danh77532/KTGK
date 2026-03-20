@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" rx="36" fill="#1d3557" />
+  <rect x="120" y="90" width="180" height="110" rx="20" fill="#f1faee" />
+  <rect x="500" y="90" width="180" height="110" rx="20" fill="#a8dadc" />
+  <rect x="310" y="260" width="180" height="110" rx="20" fill="#f4b000" />
+  <path d="M300 145H500 M400 200V260" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+  <text x="95" y="420" fill="#ffffff" font-size="42" font-family="Segoe UI, sans-serif" font-weight="700">System Design</text>
+</svg>

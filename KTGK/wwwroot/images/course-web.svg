@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16324f" />
+      <stop offset="100%" stop-color="#2a6f97" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#g1)" rx="36" />
+  <circle cx="660" cy="120" r="84" fill="rgba(255,255,255,0.12)" />
+  <rect x="70" y="120" width="280" height="170" rx="24" fill="rgba(255,255,255,0.14)" />
+  <rect x="100" y="155" width="220" height="18" rx="9" fill="#f4b000" />
+  <rect x="100" y="195" width="180" height="18" rx="9" fill="rgba(255,255,255,0.88)" />
+  <text x="70" y="380" fill="#ffffff" font-size="44" font-family="Segoe UI, sans-serif" font-weight="700">ASP.NET Core</text>
+</svg>

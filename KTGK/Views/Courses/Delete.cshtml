@@ -1,0 +1,39 @@
+@model Course
+@{
+    ViewData["Title"] = "Delete Course";
+}
+
+<section class="page-head mb-4">
+    <p class="info-kicker mb-1">ADMIN</p>
+    <h1 class="section-title mb-2">Xac nhan xoa hoc phan</h1>
+    <p class="text-secondary mb-0">Kiem tra lai thong tin truoc khi xoa khoi he thong quan ly.</p>
+</section>
+
+<div class="form-card admin-form-shell">
+    <div class="alert alert-warning admin-warning-banner">
+        Ban co chac chan muon xoa hoc phan nay khong?
+    </div>
+    <div class="admin-delete-summary mb-4">
+        <div class="admin-delete-summary__item">
+            <span class="admin-delete-summary__label">Ten hoc phan</span>
+            <strong>@Model.Name</strong>
+        </div>
+        <div class="admin-delete-summary__item">
+            <span class="admin-delete-summary__label">Giang vien</span>
+            <strong>@Model.Lecturer</strong>
+        </div>
+        <div class="admin-delete-summary__item">
+            <span class="admin-delete-summary__label">Tin chi</span>
+            <strong>@Model.Credits</strong>
+        </div>
+        <div class="admin-delete-summary__item">
+            <span class="admin-delete-summary__label">Danh muc</span>
+            <strong>@Model.Category?.Name</strong>
+        </div>
+    </div>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-danger">Xoa hoc phan</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lai</a>
+    </form>
+</div>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" rx="36" fill="#173b57" />
+  <ellipse cx="250" cy="140" rx="120" ry="42" fill="#f4b000" />
+  <rect x="130" y="140" width="240" height="150" fill="#f7c84c" />
+  <ellipse cx="250" cy="290" rx="120" ry="42" fill="#e8a500" />
+  <ellipse cx="520" cy="190" rx="120" ry="42" fill="#8ed1fc" />
+  <rect x="400" y="190" width="240" height="110" fill="#b7e4ff" />
+  <ellipse cx="520" cy="300" rx="120" ry="42" fill="#79b8e8" />
+  <text x="90" y="390" fill="#ffffff" font-size="42" font-family="Segoe UI, sans-serif" font-weight="700">Database Systems</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" rx="36" fill="#2f4858" />
+  <rect x="120" y="310" width="80" height="70" rx="10" fill="#86bbd8" />
+  <rect x="240" y="260" width="80" height="120" rx="10" fill="#9ee493" />
+  <rect x="360" y="200" width="80" height="180" rx="10" fill="#f4b000" />
+  <rect x="480" y="150" width="80" height="230" rx="10" fill="#f26419" />
+  <rect x="600" y="100" width="80" height="280" rx="10" fill="#33658a" />
+  <text x="95" y="425" fill="#ffffff" font-size="42" font-family="Segoe UI, sans-serif" font-weight="700">Applied Statistics</text>
+</svg>

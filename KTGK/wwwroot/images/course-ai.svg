@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" rx="36" fill="#1b263b" />
+  <circle cx="400" cy="210" r="130" fill="#415a77" />
+  <circle cx="350" cy="195" r="18" fill="#f4b000" />
+  <circle cx="450" cy="195" r="18" fill="#f4b000" />
+  <path d="M340 255C360 278 390 292 400 292C410 292 440 278 460 255" stroke="#e0e1dd" stroke-width="12" fill="none" stroke-linecap="round" />
+  <path d="M290 110L250 80M510 110L550 80M400 65V25" stroke="#8ecae6" stroke-width="12" stroke-linecap="round" />
+  <text x="125" y="420" fill="#ffffff" font-size="42" font-family="Segoe UI, sans-serif" font-weight="700">Intro to AI</text>
+</svg>

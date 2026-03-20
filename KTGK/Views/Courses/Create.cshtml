@@ -1,0 +1,21 @@
+@model CourseFormViewModel
+@{
+    ViewData["Title"] = "Create Course";
+    ViewData["SubmitLabel"] = "Tao hoc phan";
+}
+
+<section class="page-head mb-4">
+    <p class="info-kicker mb-1">ADMIN</p>
+    <h1 class="section-title mb-2">Them hoc phan moi</h1>
+    <p class="text-secondary mb-0">Tao hoc phan moi voi giao dien nhap lieu gon, ro va de doi chieu.</p>
+</section>
+
+<div class="form-card admin-form-shell">
+    <form asp-action="Create" method="post">
+        <partial name="_CourseForm" model="Model" />
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

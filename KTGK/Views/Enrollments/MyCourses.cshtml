@@ -1,0 +1,45 @@
+@model MyCoursesViewModel
+@{
+    ViewData["Title"] = "My Courses";
+    var returnUrl = Context.Request.Path.ToString();
+}
+
+<section class="page-head mb-4">
+    <p class="info-kicker mb-1">STUDENT</p>
+    <h1 class="section-title mb-2">My Courses</h1>
+    <p class="text-secondary mb-0">Danh sach hoc phan ma @Model.UserName da dang ky.</p>
+</section>
+
+@if (!Model.Courses.Any())
+{
+    <div class="empty-state">
+        <h3 class="h4">Ban chua dang ky hoc phan nao</h3>
+        <p class="mb-3">Hay quay lai danh sach hoc phan de bat dau dang ky.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Xem hoc phan</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var course in Model.Courses)
+        {
+            <div class="col-md-6 col-xl-4">
+                <article class="card course-card h-100">
+                    <img src="@course.Image" alt="@course.Name" class="course-image" />
+                    <div class="card-body p-4 d-flex flex-column">
+                        <span class="credit-pill mb-3">@course.Credits tin chi</span>
+                        <h2 class="h4 course-title">@course.Name</h2>
+                        <p class="text-secondary mb-2">Giang vien: <strong>@course.Lecturer</strong></p>
+                        <p class="small text-secondary mb-4">Ngay dang ky: @course.EnrollDate.ToString("dd/MM/yyyy HH:mm")</p>
+                        <div class="mt-auto">
+                            <form asp-controller="Enrollments" asp-action="Cancel" asp-route-courseId="@course.CourseId" method="post">
+                                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                <button type="submit" class="btn btn-outline-danger">Huy dang ky</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}
